@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da barbearia</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://*.supabase.co; base-uri 'self'; form-action 'self'">
+<meta name="theme-color" content="#1f1d1a">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div id="app-entrar" hidden>
+  <main class="envolve" id="conteudo-entrar">
+    <div class="cartao entrar">
+      <h1>Painel da barbearia</h1>
+      <p class="suave">Entre com o e-mail e a senha que o dono da barbearia (ou o suporte) criou para você.</p>
+      <form id="form-entrar" novalidate>
+        <label for="e-email">E-mail</label>
+        <input id="e-email" type="email" autocomplete="username" required>
+        <label for="e-senha">Senha</label>
+        <input id="e-senha" type="password" autocomplete="current-password" required>
+        <div id="e-erro" class="aviso erro" role="alert" hidden></div>
+        <button class="botao bloco espaco" type="submit">Entrar</button>
+      </form>
+      <p class="suave pequeno espaco">Esqueceu a senha? Peça ao dono da barbearia para criar uma nova.</p>
+    </div>
+  </main>
+</div>
+
+<div id="app-painel" hidden>
+  <header class="barra">
+    <div class="envolve largo">
+      <strong id="p-nome">Painel</strong>
+      <div class="linha">
+        <span class="pequeno" id="p-usuario"></span>
+        <button class="botao sec mini" id="sair" type="button">Sair</button>
+      </div>
+    </div>
+    <nav class="abas" role="tablist" aria-label="Seções do painel" id="abas"></nav>
+  </header>
+  <main id="conteudo" class="envolve largo" tabindex="-1"></main>
+</div>
+
+<dialog id="dialogo"><div class="cartao" id="dialogo-corpo"></div></dialog>
+
+<script src="vendor/supabase-2.45.4.js"></script>
+<script src="js/config.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/painel.js"></script>
+</body>
+</html>
