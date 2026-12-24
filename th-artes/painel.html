@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel | TH Artes Barber Shop</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://tvjckfmiavqwjfujnudy.supabase.co; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#16120f">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="preload" href="fonts/rokkitt.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/agenda.css">
+</head>
+<body class="pg-painel">
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <div id="app-entrar" hidden>
+    <main class="entrar-fundo" id="conteudo-entrar">
+      <div class="cartao entrar">
+        <img class="entrar__logo" src="img/logo-320.webp" width="112" height="112" alt="Logo da TH Artes Barber Shop">
+        <h1>Área da equipe</h1>
+        <p class="suave">Entre com o e-mail e a senha criados para você.</p>
+        <form id="form-entrar" novalidate>
+          <label for="e-email">E-mail</label>
+          <input id="e-email" type="email" autocomplete="username" required>
+          <label for="e-senha">Senha</label>
+          <input id="e-senha" type="password" autocomplete="current-password" required>
+          <div id="e-erro" class="aviso erro" role="alert" hidden></div>
+          <button class="botao bloco espaco" type="submit">Entrar</button>
+        </form>
+        <p class="suave pequeno espaco">Esqueceu a senha? Peça ao dono para criar uma nova.</p>
+        <p class="pequeno espaco"><a href="index.html">Voltar ao site</a></p>
+      </div>
+    </main>
+  </div>
+
+  <div id="app-painel" hidden>
+    <header class="barra">
+      <div class="barra__linha">
+        <a class="marca" href="index.html" target="_blank" rel="noopener" aria-label="Abrir o site da TH Artes em outra aba">
+          <img src="img/logo-128.webp" width="40" height="40" alt="">
+          <span><strong id="p-nome">Painel</strong><small id="p-usuario"></small></span>
+        </a>
+        <nav class="atalhos" aria-label="Atalhos">
+          <a class="botao sec mini" href="index.html" target="_blank" rel="noopener">
+            <svg class="icone" aria-hidden="true"><use href="img/sprite.svg#i-externo"/></svg><span>Ver o site</span>
+          </a>
+          <a class="botao sec mini" href="agendar.html" target="_blank" rel="noopener" id="link-cliente">
+            <svg class="icone" aria-hidden="true"><use href="img/sprite.svg#i-calendario"/></svg><span>Página do cliente</span>
+          </a>
+          <button class="botao sec mini" type="button" id="copiar-link">
+            <svg class="icone" aria-hidden="true"><use href="img/sprite.svg#i-copiar"/></svg><span>Copiar link</span>
+          </button>
+          <button class="botao sec mini" id="sair" type="button">
+            <svg class="icone" aria-hidden="true"><use href="img/sprite.svg#i-sair"/></svg><span>Sair</span>
+          </button>
+        </nav>
+      </div>
+      <nav class="abas" role="tablist" aria-label="Seções do painel" id="abas"></nav>
+      <span class="poste-barra" aria-hidden="true"></span>
+    </header>
+    <p class="demo-aviso demo-aviso--painel">Demonstração: os dados aqui são de teste.</p>
+    <main id="conteudo" class="envolve largo" tabindex="-1"></main>
+  </div>
+
+  <dialog id="dialogo"><div class="cartao" id="dialogo-corpo"></div></dialog>
+
+  <script src="vendor/supabase-2.45.4.js"></script>
+  <script src="js/agenda/config.js"></script>
+  <script src="js/agenda/comum.js"></script>
+  <script src="js/agenda/painel.js"></script>
+  <script src="js/agenda/painel-th.js"></script>
+</body>
+</html>

@@ -534,7 +534,7 @@
   TELAS.barbearia = async () => {
     const { data: b } = await sb.from('barbearias').select('*').eq('id', S.b.id).single();
     S.b = b;
-    const link = `${enderecoBase()}?b=${b.slug}`;
+    const link = linkAgendar(b.slug);
     const textoAuto = `Olá! Obrigado pela mensagem. Para agendar seu horário na ${b.nome} é só escolher o dia e a hora por aqui: ${link}`;
     const campo = (id, rot, v, extra = '') => `<div><label for="mb-${id}">${rot}</label><input id="mb-${id}" value="${esc(v ?? '')}" ${extra}></div>`;
     main.innerHTML = `
@@ -741,7 +741,7 @@
         <td class="num-dir">${b.agendamentos_30d}</td><td>${b.ativa ? 'Ativa' : '<span class="suave">Suspensa</span>'}</td>
         <td><button class="botao mini sec" type="button" data-susp="${esc(b.id)}" data-ativa="${b.ativa}">${b.ativa ? 'Suspender' : 'Reativar'}</button></td></tr>`).join('')}
       </tbody></table></div><p class="ajuda">Antes de ativar uma barbearia, assine com o dono o contrato de tratamento de dados (você é operador; a barbearia é controladora).</p></div>`;
-    $$('[data-link]').forEach((a) => { a.href = `${enderecoBase()}?b=${a.dataset.link}`; });
+    $$('[data-link]').forEach((a) => { a.href = linkAgendar(a.dataset.link); });
     $('#pl-nova').addEventListener('click', () => dialogo(`<h2>Nova barbearia</h2><form id="f-pl" novalidate>
       <label for="pl-nome">Nome</label><input id="pl-nome" maxlength="80">
       <label for="pl-slug">Endereço do link (letras minúsculas, números e hífen)</label><input id="pl-slug" maxlength="40" placeholder="th-artes">

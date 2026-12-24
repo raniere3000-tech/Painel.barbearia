@@ -17,7 +17,8 @@ function legalPrivacidade(b) {
   <h2>Quem cuida dos seus dados</h2>
   <p>A responsável pelos seus dados (controladora) é <strong>${resp}</strong>${b.endereco ? `, ${esc(b.endereco)}` : ''}.
   A barbearia usa um sistema de agendamento contratado, que trata os dados só para ela e conforme as instruções dela (operador).
-  Os dados ficam guardados na Supabase, em servidores no Brasil (São Paulo).</p>
+  Os dados ficam guardados na Supabase, ${esc(CONFIG.ondeFicamDados || 'em servidores no Brasil (São Paulo)')}.</p>${CONFIG.transferenciaInternacional ? `
+  <p>Como os servidores ficam fora do Brasil, isso é uma transferência internacional de dados. Ela é feita porque é necessária para marcar e prestar o serviço que você pediu (LGPD, art. 33, IX, com art. 7º, V). A Supabase se compromete por contrato a proteger os dados e a usá-los só para hospedar o sistema.</p>` : ''}
   <h2>Quais dados coletamos e para quê</h2>
   <ul>
     <li><strong>Nome e WhatsApp</strong>: para marcar o seu horário, confirmar, lembrar e avisar se algo mudar. Base legal: execução do serviço que você pediu (LGPD, art. 7º, V).</li>
@@ -28,7 +29,7 @@ function legalPrivacidade(b) {
   </ul>
   <p>Não pedimos CPF, data de nascimento nem endereço. Esta página não usa cookies de rastreamento, anúncios nem ferramentas de análise.</p>
   <h2>Com quem compartilhamos</h2>
-  <p>Não vendemos nem cedemos seus dados. Eles são acessados pela equipe da barbearia, pelo sistema de agendamento contratado e pela empresa de hospedagem (Supabase, no Brasil). Quando você toca em um botão de WhatsApp, a conversa acontece no aplicativo WhatsApp, que tem a própria política de privacidade.</p>
+  <p>Não vendemos nem cedemos seus dados. Eles são acessados pela equipe da barbearia, pelo sistema de agendamento contratado e pela empresa de hospedagem (Supabase). Quando você toca em um botão de WhatsApp, a conversa acontece no aplicativo WhatsApp, que tem a própria política de privacidade.</p>
   <h2>Por quanto tempo guardamos</h2>
   <ul>
     <li>Seu cadastro fica enquanto você for cliente. Se você não vier por ${Number(b.reter_meses || 24)} meses, seu nome e contato são apagados automaticamente.</li>

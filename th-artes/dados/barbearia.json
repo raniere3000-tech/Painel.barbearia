@@ -1,0 +1,268 @@
+{
+  "_leia": "Dados da barbearia. Depois de editar, rode `node build.mjs` para gerar o index.html. Campo vazio ou null não aparece no site.",
+  "modoDemonstracao": true,
+  "nome": "TH Artes Barber Shop",
+  "slogan": "Corte alinhado, resenha garantida.",
+  "url": "https://thartesbarbershop.com.br",
+  "whatsapp": {
+    "numero": "5522992074207",
+    "exibicao": "(22) 99207-4207",
+    "mensagemPadrao": "Fala, TH! Vim pelo site e quero agendar um horário. Tem vaga quando?",
+    "mensagemServico": "Fala, TH! Vim pelo site e quero agendar: {servico}. Tem horário quando?",
+    "mensagemDuvida": "Fala, TH! Vim pelo site e tenho uma dúvida sobre os valores."
+  },
+  "instagram": "https://www.instagram.com/th.artes.barbershop/",
+  "instagramUsuario": "@th.artes.barbershop",
+  "curso": {
+    "nome": "Fábrica de Barbeiro",
+    "url": "https://form.jotform.com/240657389289676"
+  },
+  "endereco": {
+    "rua": "Av. Dr. Newton Guaraná, 820",
+    "bairro": "Penha",
+    "cidade": "Campos dos Goytacazes",
+    "uf": "RJ",
+    "cep": "28021-245"
+  },
+  "horarios": [
+    {
+      "dia": "Domingo",
+      "abre": null,
+      "fecha": null
+    },
+    {
+      "dia": "Segunda",
+      "abre": "09:00",
+      "fecha": "21:00"
+    },
+    {
+      "dia": "Terça",
+      "abre": "09:00",
+      "fecha": "21:00"
+    },
+    {
+      "dia": "Quarta",
+      "abre": "09:00",
+      "fecha": "21:00"
+    },
+    {
+      "dia": "Quinta",
+      "abre": "09:00",
+      "fecha": "22:00"
+    },
+    {
+      "dia": "Sexta",
+      "abre": "09:00",
+      "fecha": "22:00"
+    },
+    {
+      "dia": "Sábado",
+      "abre": "09:00",
+      "fecha": "20:00"
+    }
+  ],
+  "categorias": [
+    {
+      "nome": "Cabelo",
+      "servicos": [
+        {
+          "nome": "Corte na máquina",
+          "icone": "maquina",
+          "descricao": "Na máquina, com o pente que você escolher. Um corte prático, com acabamento alinhado.",
+          "duracao": null,
+          "preco": null
+        },
+        {
+          "nome": "Corte na tesoura",
+          "icone": "tesoura",
+          "descricao": "Para quem quer manter o volume em cima e um caimento natural, respeitando o estilo escolhido.",
+          "duracao": null,
+          "preco": null
+        },
+        {
+          "nome": "Degradê",
+          "icone": "degrade",
+          "descricao": "Low, mid ou high fade, com transição suave e acabamento caprichado.",
+          "duracao": null,
+          "preco": null
+        },
+        {
+          "nome": "Corte americano",
+          "icone": "pente",
+          "descricao": "O clássico curto, com visual alinhado e fácil de combinar com seu estilo.",
+          "duracao": null,
+          "preco": "a partir de R$ 30"
+        }
+      ]
+    },
+    {
+      "nome": "Barba e acabamento",
+      "servicos": [
+        {
+          "nome": "Barba",
+          "icone": "barba",
+          "descricao": "Barba desenhada, contornos definidos e acabamento na navalha.",
+          "duracao": null,
+          "preco": null
+        },
+        {
+          "nome": "Navalhado",
+          "icone": "navalha",
+          "descricao": "O toque final na navalha para definir os contornos e deixar o acabamento mais preciso.",
+          "duracao": null,
+          "preco": null
+        },
+        {
+          "nome": "Corte + pigmentação",
+          "icone": "pigmento",
+          "descricao": "Pigmentação no corte e na barba para dar mais uniformidade à cor.",
+          "duracao": null,
+          "preco": "a partir de R$ 60"
+        }
+      ]
+    },
+    {
+      "nome": "Estilo",
+      "servicos": [
+        {
+          "nome": "Nevou (platinado)",
+          "icone": "nevou",
+          "descricao": "O famoso nevou: cabelo platinado para quem quer mudar o visual. Consulte a opção de combo com barba.",
+          "duracao": null,
+          "preco": "Nevou + barba: R$ 150"
+        },
+        {
+          "nome": "Tranças",
+          "icone": "trancas",
+          "descricao": "Tranças com degradê na lateral, combinando o estilo escolhido com o acabamento do corte.",
+          "duracao": null,
+          "preco": null
+        },
+        {
+          "nome": "Risco e desenho",
+          "icone": "risco",
+          "descricao": "Risco na lateral ou desenho no degradê. Traga sua ideia para conversar sobre o desenho.",
+          "duracao": null,
+          "preco": null
+        }
+      ]
+    },
+    {
+      "nome": "Criançada",
+      "servicos": [
+        {
+          "nome": "Corte infantil",
+          "icone": "infantil",
+          "descricao": "Corte infantil com calma e paciência, respeitando o tempo de cada criança.",
+          "duracao": null,
+          "preco": "a partir de R$ 40"
+        }
+      ]
+    }
+  ],
+  "valores": {
+    "nota": "Valores do catálogo da casa em outubro de 2026.",
+    "itens": [
+      {
+        "nome": "Nevou + barba",
+        "promocao": "R$ 150",
+        "cheio": "R$ 170",
+        "obs": "Promoção de segunda a quarta"
+      },
+      {
+        "nome": "Corte + pigmentação",
+        "promocao": "R$ 60",
+        "cheio": "R$ 70",
+        "obs": null
+      },
+      {
+        "nome": "Corte infantil",
+        "promocao": "R$ 40",
+        "cheio": "R$ 45",
+        "obs": null
+      },
+      {
+        "nome": "Corte americano",
+        "promocao": "R$ 30",
+        "cheio": "R$ 35",
+        "obs": null
+      }
+    ],
+    "pendentes": "Corte na máquina, tesoura, degradê, barba, navalhado, tranças e risco"
+  },
+  "galeria": [
+    {
+      "arquivo": "09-platinado-04",
+      "legenda": "Nevou",
+      "alt": "Jovem de perfil com cabelo platinado bem curto, na cadeira da barbearia",
+      "autorizada": true
+    },
+    {
+      "arquivo": "03-trancas-degrade",
+      "legenda": "Tranças com degradê",
+      "alt": "Cliente de perfil com tranças nagô e degradê baixo na lateral",
+      "autorizada": true
+    },
+    {
+      "arquivo": "12-platinado-07",
+      "legenda": "Nevou com barba",
+      "alt": "Cliente de perfil com cabelo e barba platinados",
+      "autorizada": true
+    },
+    {
+      "arquivo": "05-degrade-low-fade",
+      "legenda": "Degradê low fade",
+      "alt": "Cliente de costas com degradê baixo e cabelo crespo curto em cima",
+      "autorizada": true
+    },
+    {
+      "arquivo": "02-platinado-01",
+      "legenda": "Nevou",
+      "alt": "Cliente de perfil com platinado e cavanhaque descolorido",
+      "autorizada": true
+    },
+    {
+      "arquivo": "08-platinado-03",
+      "legenda": "Nevou com degradê",
+      "alt": "Cliente de perfil com platinado curto e degradê na lateral",
+      "autorizada": true
+    },
+    {
+      "arquivo": "11-platinado-06",
+      "legenda": "Nevou",
+      "alt": "Cliente de perfil com cabelo platinado e corte baixo",
+      "autorizada": true
+    },
+    {
+      "arquivo": "06-platinado-02",
+      "legenda": "Nevou",
+      "alt": "Cliente com franja platinada, olhando para baixo",
+      "autorizada": true
+    },
+    {
+      "arquivo": "10-platinado-05",
+      "legenda": "Nevou",
+      "alt": "Homem de perfil com cabelo crespo platinado",
+      "autorizada": true
+    },
+    {
+      "arquivo": "01-infantil-batman",
+      "legenda": "Corte infantil",
+      "alt": "Menino sorrindo com capa do Batman",
+      "autorizada": false
+    }
+  ],
+  "legal": {
+    "responsavel": null,
+    "documento": null
+  },
+  "analytics": {
+    "goatcounter": null
+  },
+  "abertura": {
+    "videoHorizontal": "video/abertura-horizontal.mp4",
+    "videoVertical": "video/abertura-vertical.mp4",
+    "videoComSom": true,
+    "audio": null
+  }
+}

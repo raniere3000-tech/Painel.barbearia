@@ -637,7 +637,7 @@ begin
     'consentimentos', coalesce((select jsonb_agg(jsonb_build_object('evento', k.evento, 'texto', k.texto, 'canal', k.canal,
       'quando', k.criado) order by k.criado) from public.consentimentos k where k.cliente_id = c.id), '[]'),
     'finalidades', 'Agendamento e lembrete do horário; controle de atendimentos e valores; novidades pelo WhatsApp somente com aceite.',
-    'compartilhamento', 'Os dados ficam no sistema de agendamento contratado pela barbearia (operador) e na Supabase (hospedagem no Brasil, São Paulo).')
+    'compartilhamento', 'Os dados ficam no sistema de agendamento contratado pela barbearia (operador) e na Supabase (empresa de hospedagem em nuvem).')
   into r from public.clientes c where c.id = p_cliente and c.barbearia_id = b;
   if r is null then raise exception 'cliente_nao_encontrado' using errcode = 'P0001'; end if;
   perform privado.auditar(b, 'ver_dados_cliente', jsonb_build_object('cliente', p_cliente));

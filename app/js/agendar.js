@@ -3,7 +3,7 @@
 'use strict';
 (() => {
   const params = new URLSearchParams(location.search);
-  const slug = (params.get('b') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+  const slug = (params.get('b') || CONFIG.slugFixo || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
   const codigo = (params.get('a') || '').toLowerCase().replace(/[^0-9a-f]/g, '').slice(0, 36);
   const tela = $('#tela');
   const est = { b: null, servico: null, barbeiro: null, dia: null, hora: null, livres: [], pedido: 0 };
@@ -24,7 +24,7 @@
 
   function cabecalho(b) {
     document.title = `Agendar horário · ${b.nome}`;
-    $('#nome-barbearia').textContent = b.nome;
+    if (!CONFIG.slugFixo) $('#nome-barbearia').textContent = b.nome;
     const info = [];
     if (b.endereco) info.push(esc(b.endereco));
     if (b.whatsapp) info.push(`<a href="${esc(linkWhats(b.whatsapp, 'Olá!'))}" rel="noopener" target="_blank">WhatsApp ${esc(formataWhats(b.whatsapp))}</a>`);
@@ -72,7 +72,7 @@
         <div class="opcoes" id="servicos">${b.servicos.map((s) => `
           <button type="button" class="opcao" data-servico="${esc(s.id)}" aria-pressed="false">
             <span><strong>${esc(s.nome)}</strong><br><span class="suave pequeno">${esc(s.duracao_min)} min${s.descricao ? ` · ${esc(s.descricao)}` : ''}</span></span>
-            <span class="preco">${esc(moeda(s.preco))}</span>
+            <span class="preco">${esc(valorServico(s.preco))}</span>
           </button>`).join('')}</div>
       </section>
       ${mostraBarbeiro ? `<section class="cartao" aria-labelledby="t-barbeiro">
@@ -193,7 +193,7 @@
       const d = $('#dados');
       d.hidden = false;
       const nomeBarb = est.barbeiro ? est.b.barbeiros.find((r) => r.id === est.barbeiro)?.nome : null;
-      $('#resumo-final').innerHTML = `<strong>${esc(est.servico.nome)}</strong> · ${esc(fmtDia(est.hora, est.b.fuso))} às ${esc(fmtHora(est.hora, est.b.fuso))}${nomeBarb ? ` com ${esc(nomeBarb)}` : ''} · ${esc(moeda(est.servico.preco))}`;
+      $('#resumo-final').innerHTML = `<strong>${esc(est.servico.nome)}</strong> · ${esc(fmtDia(est.hora, est.b.fuso))} às ${esc(fmtHora(est.hora, est.b.fuso))}${nomeBarb ? ` com ${esc(nomeBarb)}` : ''} · ${esc(valorServico(est.servico.preco))}`;
       d.scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(() => $('#f-nome').focus({ preventScroll: true }), 300);
     });
@@ -234,7 +234,7 @@
 
   function mostraConfirmado(r, nome) {
     const b = est.b;
-    const link = `${enderecoBase()}?a=${r.codigo}`;
+    const link = `${enderecoBase()}${CONFIG.paginaAgendar || ''}?a=${r.codigo}`;
     const quando = `${fmtDia(r.inicio, b.fuso)} às ${fmtHora(r.inicio, b.fuso)}`;
     const texto = `Olá! Sou ${nome} e acabei de agendar ${r.servico} para ${quando} com ${r.barbeiro}. Meu agendamento: ${link}`;
     const ics = arquivoIcs({ titulo: `${r.servico} · ${b.nome}`, inicio: r.inicio, fim: r.fim, local: b.endereco || b.nome,
@@ -244,7 +244,7 @@
         <h2 id="t-ok">Horário marcado</h2>
         <dl class="resumo">
           <dt>Quando</dt><dd>${esc(quando)}</dd>
-          <dt>Serviço</dt><dd>${esc(r.servico)} · ${esc(moeda(r.valor))}</dd>
+          <dt>Serviço</dt><dd>${esc(r.servico)} · ${esc(valorServico(r.valor))}</dd>
           <dt>Profissional</dt><dd>${esc(r.barbeiro)}</dd>
           ${b.endereco ? `<dt>Endereço</dt><dd>${esc(b.endereco)}</dd>` : ''}
         </dl>
@@ -298,7 +298,7 @@
         <dl class="resumo">
           <dt>Cliente</dt><dd>${esc(a.cliente || '')}</dd>
           <dt>Quando</dt><dd>${esc(quando)}</dd>
-          <dt>Serviço</dt><dd>${esc(a.servico)} · ${esc(moeda(a.valor))}</dd>
+          <dt>Serviço</dt><dd>${esc(a.servico)} · ${esc(valorServico(a.valor))}</dd>
           <dt>Profissional</dt><dd>${esc(a.barbeiro)}</dd>
         </dl>
         <div id="msg" role="status"></div>
@@ -366,7 +366,10 @@
       cabecalho(b);
       rodape(b);
       desenhaAgendar();
-      if (b.servicos.length === 1) $('[data-servico]')?.click();
+      // ?servico=Nome vem dos botões "Quero esse" do site: já deixa o serviço escolhido.
+      const pedido = (params.get('servico') || '').trim().toLowerCase();
+      const alvo = b.servicos.length === 1 ? b.servicos[0] : b.servicos.find((s) => s.nome.toLowerCase() === pedido);
+      if (alvo) $(`[data-servico="${alvo.id}"]`)?.click();
       if (location.hash) rotaLegal();
     } catch (e) {
       pronto();

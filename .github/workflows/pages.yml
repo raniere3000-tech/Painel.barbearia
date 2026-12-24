@@ -1,4 +1,4 @@
-name: Publicar demonstração no GitHub Pages
+name: Publicar site da TH Artes e demonstração no GitHub Pages
 on:
   push:
     branches: [main]
@@ -19,8 +19,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Montar a pasta publicada (site da TH na raiz, demonstração em /demo)
+        run: |
+          mkdir -p _site
+          cp -r th-artes/. _site/
+          rm -f _site/template.html _site/build.mjs _site/README.md _site/_headers
+          cp -r docs _site/demo
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: _site
       - id: deploy
         uses: actions/deploy-pages@v4

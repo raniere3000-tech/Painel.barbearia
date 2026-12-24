@@ -14,6 +14,8 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 const moeda = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+// Preço mostrado ao cliente: serviço com valor 0 aparece como "a confirmar".
+const valorServico = (v) => (Number(v) > 0 ? moeda(v) : 'Valor a confirmar');
 
 function fmt(iso, opcoes, fuso = CONFIG.fuso) {
   return new Intl.DateTimeFormat('pt-BR', { timeZone: fuso, ...opcoes }).format(new Date(iso));
@@ -140,4 +142,9 @@ function baixar(nome, conteudo, tipo) {
 
 function enderecoBase() {
   return location.origin + location.pathname.replace(/[^/]*$/, '');
+}
+// Link da página de agendamento. Num site de uma barbearia só (CONFIG.slugFixo), o link fica sem ?b=.
+function linkAgendar(slug) {
+  const pagina = enderecoBase() + (CONFIG.paginaAgendar || '');
+  return CONFIG.slugFixo && CONFIG.slugFixo === slug ? pagina : `${pagina}?b=${slug}`;
 }
