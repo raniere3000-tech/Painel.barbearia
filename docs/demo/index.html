@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração · Agendar horário</title>
+<meta name="description" content="Agende seu horário na barbearia em poucos toques.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'">
+<meta name="theme-color" content="#1f1d1a">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="envolve">
+    <h1 id="nome-barbearia">Agendar horário</h1>
+    <p id="info-barbearia" class="pequeno info-topo"></p>
+  </div>
+</header>
+
+<main id="conteudo" class="envolve" tabindex="-1">
+  <p class="carregando" id="carregando">Carregando…</p>
+  <div id="tela"></div>
+</main>
+
+<footer class="rodape" id="rodape"></footer>
+
+<script src="js/demo-banco.js"></script>
+<script src="js/config.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/legal.js"></script>
+<script src="js/agendar.js"></script>
+</body>
+</html>

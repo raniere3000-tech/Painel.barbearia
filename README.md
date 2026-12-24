@@ -1,7 +1,7 @@
 # Agenda de barbearia
 
 - `app/`: o sistema de verdade (site, painel, banco Supabase). Veja `app/README.md` para instalar.
-- `docs/`: demonstração publicada no GitHub Pages. O banco roda dentro do navegador, com dados fictícios e entrada sem senha.
+- `docs/`: o que o GitHub Pages publica. Raiz = site da TH Artes com agendamento (gerado por `publicar.sh`); `docs/demo/` = demonstração com o banco dentro do navegador e dados fictícios.
 - `demo-fonte/`: arquivos que transformam o app na demonstração (`sh demo-fonte/montar.sh docs CAMINHO_DO_PGLITE/dist`).
 
 Nenhuma chave secreta fica neste repositório.
@@ -19,4 +19,4 @@ Cópia do site da TH Artes (v3) com o sistema de agendamento dentro, no mesmo vi
 - Banco: projeto Supabase `tvjckfmiavqwjfujnudy` (região EUA, Virgínia). Endereço e chave pública em `th-artes/js/agenda/config.js`.
 - Os arquivos em `th-artes/js/agenda/` são cópias de `app/js/` mais `config.js` e `painel-th.js`. Ao mudar `app/js/`, copie de novo.
 - Textos do site: edite `th-artes/dados/barbearia.json` e rode `node build.mjs` dentro de `th-artes/`.
-- Publicação: o workflow monta o site da TH na raiz e a demonstração antiga em `/demo`.
+- Publicação: rode `./publicar.sh` (monta `docs/` com o site da TH na raiz e a demonstração antiga em `docs/demo/`), faça commit e push. O GitHub Pages publica a pasta `/docs` da branch main.

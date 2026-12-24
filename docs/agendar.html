@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendar horário | TH Artes Barber Shop</title>
+  <meta name="description" content="Escolha o serviço, o dia e o horário livre na TH Artes Barber Shop, em Campos dos Goytacazes. Sem cadastro e sem senha.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://tvjckfmiavqwjfujnudy.supabase.co; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#16120f">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/favicon-180.png">
+  <link rel="preload" href="fonts/rokkitt.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/agenda.css">
+</head>
+<body class="pg-agendar">
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <p class="demo-aviso"><strong>Versão de demonstração para a TH Artes.</strong> Os horários e serviços aqui são de teste até o dono confirmar.</p>
+
+  <header class="cabecalho rolou">
+    <div class="conteudo cabecalho__linha">
+      <a class="marca" href="index.html" aria-label="TH Artes Barber Shop, voltar ao site">
+        <img src="img/logo-128.webp" width="48" height="48" alt="">
+        <span>TH Artes</span>
+      </a>
+      <a class="btn btn--linha cab-voltar" href="index.html">
+        <svg class="icone" aria-hidden="true"><use href="img/sprite.svg#i-esquerda"/></svg>
+        <span>Voltar ao site</span>
+      </a>
+    </div>
+    <span class="poste-barra" aria-hidden="true"></span>
+  </header>
+
+  <section class="ag-topo">
+    <div class="conteudo">
+      <p class="ag-sobre">Agendamento online</p>
+      <h1 id="nome-barbearia">Agendar horário</h1>
+      <p class="ag-lead">Escolhe o serviço, o dia e o horário livre. Sem cadastro e sem senha: só teu nome e WhatsApp.</p>
+      <p id="info-barbearia" class="ag-info"></p>
+      <img class="ag-divisor" src="img/divisor.webp" width="1120" height="134" alt="">
+    </div>
+  </section>
+
+  <main id="conteudo" class="ag-corpo" tabindex="-1">
+    <div class="conteudo ag-coluna">
+      <p class="carregando" id="carregando">Carregando os horários…</p>
+      <div id="tela"></div>
+      <div class="ag-rodape" id="rodape"></div>
+    </div>
+  </main>
+
+  <footer class="rodape rodape--curto">
+    <div class="faixa-poste"></div>
+  </footer>
+
+  <script src="vendor/supabase-2.45.4.js"></script>
+  <script src="js/agenda/config.js"></script>
+  <script src="js/agenda/comum.js"></script>
+  <script src="js/agenda/legal.js"></script>
+  <script src="js/agenda/agendar.js"></script>
+</body>
+</html>
