@@ -210,7 +210,7 @@ hr.divisor::before, hr.divisor::after { content: none; }
 }
 .abas button:hover { color: var(--creme); }
 .abas button[aria-selected="true"] { color: var(--creme); border-bottom-color: var(--ouro); }
-.barra .poste-barra { position: static; display: block; height: 6px; background: var(--poste); }
+.barra .poste-barra { position: static; display: block; height: 6px; width: 100%; transform: none; background: var(--poste); }
 .demo-aviso--painel { font-size: 13px; padding: 6px var(--e2); background: #e6d9bb; }
 @media (max-width: 720px) {
   .atalhos { width: 100%; }
@@ -260,3 +260,36 @@ dialog .cartao { margin: 0; max-height: 88vh; overflow: auto; }
   .cartao { padding: var(--e4); }
 }
 @media print { .barra, .abas, .botao, .demo-aviso { display: none !important; } .pg-painel { background: #fff; } }
+
+/* ---------- App do cliente (app.html) ---------- */
+.pg-app { background: var(--creme); color: var(--tinta); }
+.app-topo { background: var(--madeira); padding-top: env(safe-area-inset-top); }
+.app-topo__linha { width: min(100% - 2 * var(--e2), 720px); margin-inline: auto; display: flex; align-items: center; gap: 14px; padding-block: var(--e3); }
+.app-topo img { width: 52px; height: 52px; }
+.app-ola { font-size: 15px; color: var(--ouro-claro); font-weight: 600; }
+.app-topo h1 { font-size: 26px; color: var(--creme); }
+.app-topo .poste-barra { position: static; display: block; height: 6px; width: 100%; transform: none; background: var(--poste); }
+.app-corpo { width: min(100% - 2 * var(--e2), 720px); margin-inline: auto; padding-block: var(--e3) calc(var(--e5) + env(safe-area-inset-bottom)); }
+.app-corpo:focus { outline: none; }
+.app-agendar { width: 100%; min-height: 60px; font-size: 19px; margin-bottom: 12px; }
+.app-agendar .icone { width: 22px; height: 22px; }
+.app-repetir { margin-bottom: var(--e3); }
+.app-horario { display: grid; grid-template-columns: 74px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+.app-horario:last-child { border-bottom: 0; }
+.app-horario__quando { align-self: start; text-align: center; display: grid; justify-items: center; align-content: start; gap: 2px; padding: 8px 4px; background: var(--tinta); color: var(--creme); border-radius: var(--raio-botao); box-shadow: inset 0 0 0 1px var(--ouro); }
+.app-horario__quando b { font: 700 22px/1 var(--f-titulo); color: var(--ouro-claro); }
+.app-horario__quando small { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.app-horario__servico { font: 700 20px/1.2 var(--f-titulo); }
+.app-horario p + p { margin-top: 4px; }
+.app-anteriores { margin-top: 12px; }
+.app-anteriores summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.app-atalhos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.atalho { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 10px; font-size: 15px; overflow-wrap: normal; border: 2px solid var(--tinta); border-radius: var(--raio-botao); background: #fffaf0; font-weight: 600; text-decoration: none; }
+.cartao a.atalho { color: var(--tinta); text-decoration: none; }
+.atalho:hover { background: var(--tinta); }
+.cartao a.atalho:hover { color: var(--creme); }
+.atalho .icone { width: 22px; height: 22px; }
+.passos-ios { margin-top: 12px; }
+.app-legal { text-align: center; color: var(--tinta-suave); padding-top: var(--e2); }
+.app-legal a { color: var(--tinta); }
+.link-botao { background: none; border: 0; padding: 8px 4px; min-height: 44px; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; font: inherit; cursor: pointer; }

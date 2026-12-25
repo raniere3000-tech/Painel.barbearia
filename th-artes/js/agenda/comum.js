@@ -148,3 +148,19 @@ function linkAgendar(slug) {
   const pagina = enderecoBase() + (CONFIG.paginaAgendar || '');
   return CONFIG.slugFixo && CONFIG.slugFixo === slug ? pagina : `${pagina}?b=${slug}`;
 }
+
+// ---------- Guardado só neste aparelho (localStorage). Nada disso vai para o servidor.
+// Códigos dos agendamentos feitos aqui: é o que mostra "Meus horários" sem login nem senha.
+const LOCAL = {
+  chave: (n) => `agenda-${CONFIG.slugFixo || 'geral'}-${n}`,
+  ler(n, padrao) { try { return JSON.parse(localStorage.getItem(this.chave(n))) ?? padrao; } catch { return padrao; } },
+  gravar(n, v) { try { localStorage.setItem(this.chave(n), JSON.stringify(v)); } catch { /* modo privado: segue sem guardar */ } },
+  apagar(n) { try { localStorage.removeItem(this.chave(n)); } catch { /* nada */ } },
+};
+function meusHorarios() { return LOCAL.ler('horarios', []).filter((h) => /^[0-9a-f]{36}$/.test(h.codigo)); }
+function guardaHorario(h) {
+  const lista = meusHorarios().filter((x) => x.codigo !== h.codigo);
+  lista.unshift({ codigo: h.codigo, servico: h.servico, inicio: h.inicio });
+  LOCAL.gravar('horarios', lista.slice(0, 12));
+}
+function esqueceHorario(codigo) { LOCAL.gravar('horarios', meusHorarios().filter((x) => x.codigo !== codigo)); }

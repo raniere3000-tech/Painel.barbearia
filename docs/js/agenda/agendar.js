@@ -5,6 +5,8 @@
   const params = new URLSearchParams(location.search);
   const slug = (params.get('b') || CONFIG.slugFixo || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
   const codigo = (params.get('a') || '').toLowerCase().replace(/[^0-9a-f]/g, '').slice(0, 36);
+  // ?remarcar=<código>: o cliente escolhe o novo horário e o antigo é cancelado depois que o novo for confirmado.
+  const remarcar = (params.get('remarcar') || '').toLowerCase().replace(/[^0-9a-f]/g, '').slice(0, 36);
   const tela = $('#tela');
   const est = { b: null, servico: null, barbeiro: null, dia: null, hora: null, livres: [], pedido: 0 };
 
@@ -66,7 +68,9 @@
       return;
     }
     const mostraBarbeiro = b.barbeiros.length > 1;
+    const dados = LOCAL.ler('dados', null);
     tela.innerHTML = `
+      ${remarcar.length === 36 ? '<p class="aviso info">Escolha o novo horário. O horário antigo só é cancelado quando você confirmar o novo.</p>' : ''}
       <section class="cartao" aria-labelledby="t-servico">
         <div class="passo"><span class="num" aria-hidden="true">1</span><h2 id="t-servico">Serviço</h2></div>
         <div class="opcoes" id="servicos">${b.servicos.map((s) => `
@@ -91,11 +95,12 @@
         <div class="passo"><span class="num" aria-hidden="true">${mostraBarbeiro ? 4 : 3}</span><h2 id="t-dados">Seus dados</h2></div>
         <form id="form" novalidate>
           <label for="f-nome">Nome</label>
-          <input id="f-nome" name="nome" autocomplete="name" maxlength="80" required>
+          <input id="f-nome" name="nome" autocomplete="name" maxlength="80" required value="${esc(dados?.nome || '')}">
           <label for="f-whats">WhatsApp com DDD</label>
-          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(22) 99999-9999" maxlength="16" required>
+          <input id="f-whats" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(22) 99999-9999" maxlength="16" required value="${esc(dados?.whatsapp || '')}">
           <label for="f-email">E-mail <span class="suave">(opcional)</span></label>
           <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200">
+          <label class="marca"><input type="checkbox" id="f-lembrar" ${dados ? 'checked' : ''}> <span>Lembrar meu nome e WhatsApp neste aparelho</span></label>
           <label class="marca"><input type="checkbox" id="f-novidades"> <span>${esc(TEXTO_NOVIDADES(b.nome))}</span></label>
           <p class="ajuda">Usamos seu nome e WhatsApp para marcar e lembrar o horário. Saiba mais na <a href="#privacidade">política de privacidade</a>. Ao confirmar, você concorda com os <a href="#termos">termos de uso</a>.</p>
           <div id="resumo-final" class="aviso info"></div>
@@ -222,6 +227,12 @@
         p_nome: nome, p_whatsapp: whats, p_email: email || null,
         p_novidades: novidades, p_texto_novidades: novidades ? TEXTO_NOVIDADES(est.b.nome) : null,
       });
+      if ($('#f-lembrar').checked) LOCAL.gravar('dados', { nome, whatsapp: whats }); else LOCAL.apagar('dados');
+      guardaHorario({ codigo: r.codigo, servico: r.servico, inicio: r.inicio });
+      if (remarcar.length === 36) {
+        try { r.remarcado = await rpc('cancelar_agendamento', { p_codigo: remarcar }); } catch { r.remarcado = false; }
+        if (r.remarcado) esqueceHorario(remarcar);
+      }
       mostraConfirmado(r, nome);
     } catch (e) {
       erro.textContent = msgErro(e);
@@ -242,6 +253,8 @@
     tela.innerHTML = `
       <section class="cartao" aria-labelledby="t-ok">
         <h2 id="t-ok">Horário marcado</h2>
+        ${r.remarcado === true ? '<p class="aviso ok">O horário antigo foi cancelado.</p>' : ''}
+        ${r.remarcado === false ? '<p class="aviso atencao">Não deu para cancelar o horário antigo pelo link (o prazo pode ter passado). Avise a barbearia pelo WhatsApp.</p>' : ''}
         <dl class="resumo">
           <dt>Quando</dt><dd>${esc(quando)}</dd>
           <dt>Serviço</dt><dd>${esc(r.servico)} · ${esc(valorServico(r.valor))}</dd>
@@ -257,6 +270,7 @@
           <button type="button" class="botao mini sec" id="copiar">Copiar link</button>
         </div>
         <p class="suave pequeno">Cancelamento pelo link até ${Math.round(b.cancelar_ate_min / 60 * 10) / 10} h antes. Depois disso, fale com a barbearia.</p>
+        ${CONFIG.paginaApp ? `<p><a class="botao sec bloco" href="${esc(CONFIG.paginaApp)}">Ver meus horários</a></p>` : ''}
       </section>`;
     $('#copiar').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(link); avisa('Link copiado.'); } catch { avisa('Não foi possível copiar. Segure o link para copiar.'); }
@@ -276,6 +290,7 @@
         return;
       }
       est.agendamento = a;
+      guardaHorario({ codigo, servico: a.servico, inicio: a.inicio });
       const b = a.barbearia;
       cabecalho({ ...b });
       rodape(b);
@@ -303,6 +318,7 @@
         </dl>
         <div id="msg" role="status"></div>
         <div class="linha">
+          ${a.pode_cancelar ? `<a class="botao sec" href="?b=${esc(b.slug)}&amp;servico=${encodeURIComponent(a.servico)}&amp;remarcar=${esc(codigo)}">Remarcar</a>` : ''}
           ${a.pode_cancelar ? '<button type="button" class="botao perigo" id="cancelar">Cancelar horário</button>' : ''}
           ${b.whatsapp ? `<a class="botao whats" target="_blank" rel="noopener" href="${esc(linkWhats(b.whatsapp, `Olá! Sobre meu horário de ${quando} (${a.servico}).`))}">Falar com a barbearia</a>` : ''}
           ${b.slug ? `<a class="botao sec" href="?b=${esc(b.slug)}">Marcar outro horário</a>` : ''}

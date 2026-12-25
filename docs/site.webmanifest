@@ -1,12 +1,22 @@
 {
+  "id": "./app.html",
   "name": "TH Artes Barber Shop",
   "short_name": "TH Artes",
-  "icons": [
-    { "src": "img/favicon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "img/favicon-512.png", "sizes": "512x512", "type": "image/png" }
-  ],
+  "description": "Agende, veja seus horários e fale com a TH Artes.",
+  "start_url": "./app.html?origem=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
   "theme_color": "#16120f",
   "background_color": "#16120f",
-  "display": "browser",
-  "lang": "pt-BR"
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "img/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icone-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Agendar horário", "url": "./agendar.html", "icons": [{ "src": "img/favicon-192.png", "sizes": "192x192" }] },
+    { "name": "Meus horários", "url": "./app.html#t-meus", "icons": [{ "src": "img/favicon-192.png", "sizes": "192x192" }] }
+  ]
 }

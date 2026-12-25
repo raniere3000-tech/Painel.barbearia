@@ -8,6 +8,7 @@ const CONFIG = {
   fuso: 'America/Sao_Paulo',
   slugFixo: 'th-artes',          // site de uma barbearia só: a página de agendamento não precisa de ?b=
   paginaAgendar: 'agendar.html', // usada pelo painel para montar o link do cliente
+  paginaApp: 'app.html',         // app do cliente (Início e Meus horários)
   site: 'index.html',
   ondeFicamDados: 'em servidores nos Estados Unidos (região Virgínia)',
   transferenciaInternacional: true,

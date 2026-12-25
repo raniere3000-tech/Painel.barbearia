@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TH Artes | Meu app</title>
+  <meta name="description" content="App da TH Artes Barber Shop: agende, veja seus horários, remarque e fale com a barbearia.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://tvjckfmiavqwjfujnudy.supabase.co; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#16120f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TH Artes">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" href="img/favicon-180.png">
+  <link rel="preload" href="fonts/rokkitt.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/agenda.css">
+</head>
+<body class="pg-app">
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <p class="demo-aviso"><strong>Versão de demonstração para a TH Artes.</strong> Serviços e horários de teste até o dono confirmar.</p>
+
+  <header class="app-topo">
+    <div class="app-topo__linha">
+      <img src="img/logo-128.webp" width="52" height="52" alt="">
+      <div>
+        <p class="app-ola" id="ola">Fala, tudo certo?</p>
+        <h1>TH Artes Barber Shop</h1>
+      </div>
+    </div>
+    <span class="poste-barra" aria-hidden="true"></span>
+  </header>
+
+  <main id="conteudo" class="app-corpo" tabindex="-1">
+    <a class="botao app-agendar" href="agendar.html">
+      <svg class="icone" aria-hidden="true"><use href="img/sprite.svg#i-calendario"/></svg>
+      Agendar horário
+    </a>
+    <div id="repetir"></div>
+
+    <section class="cartao" aria-labelledby="t-meus">
+      <h2 id="t-meus">Meus horários</h2>
+      <div id="meus" aria-live="polite"><p class="suave">Carregando…</p></div>
+    </section>
+
+    <section class="cartao" aria-labelledby="t-contato">
+      <h2 id="t-contato">Fale com a gente</h2>
+      <div class="app-atalhos" id="contato">
+        <a class="atalho" id="c-whats" href="https://wa.me/5522992074207" target="_blank" rel="noopener">
+          <svg class="icone" aria-hidden="true"><use href="img/sprite.svg#i-whatsapp"/></svg><span>WhatsApp</span></a>
+        <a class="atalho" id="c-rota" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20Dr.%20Newton%20Guaran%C3%A1%2C%20820%2C%20Penha%2C%20Campos%20dos%20Goytacazes%20RJ" target="_blank" rel="noopener">
+          <svg class="icone" aria-hidden="true"><use href="img/sprite.svg#i-rota"/></svg><span>Como chegar</span></a>
+        <a class="atalho" href="https://www.instagram.com/th.artes.barbershop/" target="_blank" rel="noopener">
+          <svg class="icone" aria-hidden="true"><use href="img/sprite.svg#i-instagram"/></svg><span>Instagram</span></a>
+        <a class="atalho" href="index.html">
+          <svg class="icone" aria-hidden="true"><use href="img/sprite.svg#i-pin"/></svg><span>Ver o site</span></a>
+      </div>
+      <p class="pequeno suave espaco" id="endereco">Av. Dr. Newton Guaraná, 820, Penha, Campos dos Goytacazes/RJ</p>
+    </section>
+
+    <section class="cartao" id="instalar" hidden aria-labelledby="t-instalar">
+      <h2 id="t-instalar">Instale o app no celular</h2>
+      <p id="instalar-texto">Fica um ícone da TH na tela inicial, abre direto nos seus horários.</p>
+      <button class="botao espaco" type="button" id="instalar-botao" hidden>Instalar o app</button>
+      <ol class="passos-ios" id="instalar-ios" hidden>
+        <li>No Safari, toque no botão Compartilhar (o quadrado com a seta para cima).</li>
+        <li>Escolha "Adicionar à Tela de Início".</li>
+        <li>Toque em "Adicionar".</li>
+      </ol>
+    </section>
+
+    <p class="app-legal pequeno">
+      <a href="agendar.html#privacidade">Privacidade</a> · <a href="agendar.html#termos">Termos</a> ·
+      <button type="button" class="link-botao" id="esquecer">Esquecer meus dados neste aparelho</button>
+    </p>
+  </main>
+
+  <script src="vendor/supabase-2.45.4.js"></script>
+  <script src="js/agenda/config.js"></script>
+  <script src="js/agenda/comum.js"></script>
+  <script src="js/agenda/app.js"></script>
+  <script src="js/agenda/pwa.js"></script>
+</body>
+</html>

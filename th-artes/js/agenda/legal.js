@@ -28,6 +28,7 @@ function legalPrivacidade(b) {
     <li><strong>Endereço IP e data e hora do agendamento</strong>: por 6 meses, por exigência do Marco Civil da Internet (Lei 12.965/2014, art. 15) e para evitar agendamentos falsos.</li>
   </ul>
   <p>Não pedimos CPF, data de nascimento nem endereço. Esta página não usa cookies de rastreamento, anúncios nem ferramentas de análise.</p>
+  <p>Para mostrar "Meus horários" sem login, o seu aparelho guarda os códigos dos horários que você marcou e, só se você pedir, seu nome e WhatsApp para preencher da próxima vez. Isso fica no seu celular, não é enviado a ninguém, e você apaga quando quiser no botão "Esquecer meus dados neste aparelho".</p>
   <h2>Com quem compartilhamos</h2>
   <p>Não vendemos nem cedemos seus dados. Eles são acessados pela equipe da barbearia, pelo sistema de agendamento contratado e pela empresa de hospedagem (Supabase). Quando você toca em um botão de WhatsApp, a conversa acontece no aplicativo WhatsApp, que tem a própria política de privacidade.</p>
   <h2>Por quanto tempo guardamos</h2>
