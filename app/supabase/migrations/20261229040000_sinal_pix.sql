@@ -50,7 +50,9 @@ alter table public.agendamentos
   add column sinal_valor numeric(10, 2) check (sinal_valor > 0),
   add column sinal_status text check (sinal_status in ('pendente', 'informado', 'pago', 'nao_pago', 'devolvido', 'retido')),
   add column sinal_expira timestamptz,
-  add column sinal_informado_em timestamptz;
+  add column sinal_informado_em timestamptz,
+  add column sinal_regra jsonb,        -- regra mostrada e aceita (caixa "Li e concordo" no app), guardada como prova
+  add column sinal_aceite_em timestamptz;
 
 -- Pendente com prazo vencido não segura a vaga.
 create function privado.sinal_vencido(st text, expira timestamptz) returns boolean
@@ -70,6 +72,9 @@ begin
       new.sinal_valor := round(new.valor * b.sinal_pct / 100.0, 2);
       new.sinal_status := 'pendente';
       new.sinal_expira := least(now() + make_interval(mins => b.sinal_prazo_min), lower(new.periodo));
+      new.sinal_regra := jsonb_build_object('pct', b.sinal_pct, 'prazo_min', b.sinal_prazo_min, 'cancelar_ate_min', b.cancelar_ate_min,
+        'titular', b.pix_titular, 'documento', b.documento, 'texto', 'revisao-juridica-2026-12-29');
+      new.sinal_aceite_em := now();
     end if;
   end if;
   return new;
@@ -184,7 +189,7 @@ language sql stable security definer set search_path = '' as $$
     'cancelar_ate_min', b.cancelar_ate_min, 'fuso', b.fuso,
     'fidelidade', case when (privado.programa(b.id)->>'ativo')::boolean then privado.programa(b.id) end,
     'sinal', case when b.sinal_pct is not null and b.pix_chave is not null
-      then jsonb_build_object('pct', b.sinal_pct, 'prazo_min', b.sinal_prazo_min) end,
+      then jsonb_build_object('pct', b.sinal_pct, 'prazo_min', b.sinal_prazo_min, 'titular', b.pix_titular, 'documento', b.documento) end,
     'funcionamento', (select jsonb_agg((select jsonb_build_array(to_char(min(h.inicio), 'HH24:MI'), to_char(max(h.fim), 'HH24:MI'))
         from public.horarios h join public.barbeiros r on r.id = h.barbeiro_id and r.ativo
         where h.barbearia_id = b.id and h.dia_semana = d having count(*) > 0) order by d) from generate_series(0, 6) d),
@@ -213,7 +218,7 @@ language sql stable security definer set search_path = '' as $$
     'sinal', case when a.sinal_status is not null then jsonb_build_object(
       'valor', a.sinal_valor,
       'status', case when privado.sinal_vencido(a.sinal_status, a.sinal_expira) then 'nao_pago' else a.sinal_status end,
-      'expira', a.sinal_expira,
+      'expira', a.sinal_expira, 'regra', a.sinal_regra,
       'pix_chave', case when a.sinal_status = 'pendente' and a.sinal_expira >= now() then b.pix_chave end,
       'pix_titular', case when a.sinal_status = 'pendente' and a.sinal_expira >= now() then b.pix_titular end,
       'pix_cidade', case when a.sinal_status = 'pendente' and a.sinal_expira >= now() then b.pix_cidade end) end)
