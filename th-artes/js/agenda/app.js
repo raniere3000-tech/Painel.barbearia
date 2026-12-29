@@ -86,6 +86,7 @@
     carregaHorarios();
   });
 
+  window.addEventListener('horarios-mudaram', carregaHorarios);
   carregaHorarios();
   carregaContato();
 })();

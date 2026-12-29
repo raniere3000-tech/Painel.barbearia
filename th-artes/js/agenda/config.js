@@ -12,4 +12,6 @@ const CONFIG = {
   site: 'index.html',
   ondeFicamDados: 'em servidores no Brasil (São Paulo)',
   transferenciaInternacional: false,
+  // Login do cliente com o Google. Deixe false até configurar o Google no Supabase (passo a passo no README).
+  loginGoogle: false,
 };

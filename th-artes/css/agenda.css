@@ -293,3 +293,10 @@ dialog .cartao { margin: 0; max-height: 88vh; overflow: auto; }
 .app-legal { text-align: center; color: var(--tinta-suave); padding-top: var(--e2); }
 .app-legal a { color: var(--tinta); }
 .link-botao { background: none; border: 0; padding: 8px 4px; min-height: 44px; color: var(--tinta); text-decoration: underline; text-underline-offset: 3px; font: inherit; cursor: pointer; }
+
+/* Botão "Continuar com o Google" no padrão visual do Google (fundo branco, borda cinza, logo colorido). */
+.botao-google { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 16px;
+  background: #fff; color: #1f1f1f; border: 1px solid #747775; border-radius: 4px; font: 500 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; width: 100%; max-width: 360px; }
+.botao-google:hover { background: #f2f2f2; }
+.botao-google:focus-visible { outline: 3px solid var(--ouro); outline-offset: 2px; }
+.botao-google svg { flex: none; }

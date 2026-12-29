@@ -1,11 +1,11 @@
 // Service worker da TH Artes: deixa o app abrir rápido e mostrar as telas mesmo sem internet.
 // Só guarda arquivos do próprio site. Nada do banco (Supabase) é guardado aqui.
-const VERSAO = 'th-artes-v1';
+const VERSAO = 'th-artes-v2';
 const BASE = [
   'app.html', 'agendar.html', 'painel.html', 'index.html',
   'css/estilo.css', 'css/agenda.css',
   'js/agenda/config.js', 'js/agenda/comum.js', 'js/agenda/legal.js', 'js/agenda/agendar.js',
-  'js/agenda/app.js', 'js/agenda/pwa.js', 'js/agenda/painel.js', 'js/agenda/painel-th.js',
+  'js/agenda/app.js', 'js/agenda/conta-google.js', 'js/agenda/pwa.js', 'js/agenda/painel.js', 'js/agenda/painel-th.js',
   'vendor/supabase-2.45.4.js', 'fonts/rokkitt.woff2', 'fonts/libre-franklin.woff2',
   'img/logo-128.webp', 'img/logo-320.webp', 'img/sprite.svg', 'img/divisor.webp', 'img/favicon-192.png',
 ];

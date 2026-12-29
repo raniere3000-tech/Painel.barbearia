@@ -3,7 +3,8 @@
 // CONFIG fica em js/config.js (endereço do Supabase e chave pública).
 
 const sb = window.supabase.createClient(CONFIG.url, CONFIG.chavePublica, {
-  auth: { persistSession: true, autoRefreshToken: true, storageKey: 'agenda-painel' },
+  // Sessão do painel (equipe) e do app do cliente (login com Google) ficam separadas no aparelho.
+  auth: { persistSession: true, autoRefreshToken: true, storageKey: /painel\.html$/.test(location.pathname) ? 'agenda-painel' : 'agenda-cliente' },
 });
 
 // Texto seguro para colocar dentro do HTML.
@@ -95,6 +96,9 @@ const ERROS = {
   limite_de_logins: 'Limite de logins atingido.',
   barbeiro_invalido: 'Profissional inválido.',
   'Invalid login credentials': 'E-mail ou senha incorretos.',
+  sem_login: 'Entre com o Google de novo.',
+  conta_da_equipe: 'Esta conta é da equipe da barbearia. Use a central para entrar.',
+  whatsapp_em_outra_conta: 'Esse WhatsApp já está em outro cadastro. Fale com a barbearia pelo WhatsApp.',
 };
 function msgErro(e) {
   const t = (e && (e.message || e.error_description || e.erro)) || String(e || '');
