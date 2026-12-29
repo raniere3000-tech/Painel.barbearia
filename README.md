@@ -17,7 +17,7 @@ Cópia do site da TH Artes (v3) com o sistema de agendamento dentro, no mesmo vi
 | `app.html` | App do cliente (PWA instalável): Agendar, Repetir o último serviço, Meus horários (ver, remarcar, cancelar), contato. Os códigos dos horários ficam só no aparelho. |
 | `painel.html` | Equipe: agenda, clientes, relatórios, horários, serviços, dados da barbearia. Atalhos para o site, a página do cliente e copiar o link. |
 
-- Banco: projeto Supabase `tvjckfmiavqwjfujnudy` (região EUA, Virgínia). Endereço e chave pública em `th-artes/js/agenda/config.js`.
+- Banco: projeto Supabase `xqaqjzmuqyhmdalqtwje` (região São Paulo, sa-east-1, desde 29/12/2026). Endereço e chave pública em `th-artes/js/agenda/config.js`.
 - Os arquivos em `th-artes/js/agenda/` são cópias de `app/js/` mais `config.js` e `painel-th.js`. Ao mudar `app/js/`, copie de novo.
 - Textos do site: edite `th-artes/dados/barbearia.json` e rode `node build.mjs` dentro de `th-artes/`.
 - Publicação: rode `./publicar.sh` (monta `docs/` com o site da TH na raiz e a demonstração antiga em `docs/demo/`), faça commit e push. O GitHub Pages publica a pasta `/docs` da branch main.
